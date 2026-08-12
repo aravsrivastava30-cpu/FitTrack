@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">Fit<span>Track</span></div>
+        <button id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle Navigation">&#9776;</button>
+        <ul id="nav-menu" class="nav-menu">
+            <li class="nav-item"><button class="nav-link-btn active" data-view="dashboard">Dashboard</button></li>
+            <li class="nav-item"><button class="nav-link-btn" data-view="workouts">Workouts</button></li>
+            <li class="nav-item"><button class="nav-link-btn" data-view="goals">Goals</button></li>
+            <li class="nav-item"><button class="nav-link-btn" data-view="history">History</button></li>
+            <li class="nav-item"><button class="nav-link-btn" data-view="settings">Settings</button></li>
+            <li class="nav-item"><button class="btn btn-secondary btn-sm" onclick="logoutUser()">Logout</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container for Single-Page Views -->
+    <main class="app-container">
+        
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-section active-view">
+            <div class="page-header">
+                <h2>Welcome back, <span id="user-name-display">User</span>!</h2>
+                <p>Stay consistent and keep moving toward your fitness targets.</p>
+            </div>
+
+            <!-- Basic Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Workouts Completed</div>
+                    <div id="stat-completed" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Workout Time</div>
+                    <div id="stat-time" class="stat-value">0m</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Current Streak</div>
+                    <div id="stat-streak" class="stat-value">0 days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Active Goals</div>
+                    <div id="stat-goals" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="dashboard-section">
+                <h3>Recent Activity</h3>
+                <div id="recent-activity-list">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WORKOUTS LIBRARY VIEW -->
+        <section id="workouts-view" class="view-section">
+            <div class="page-header">
+                <h2>Workout Library</h2>
+                <p>Select a workout routine to view exercises and start tracking.</p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-category="All">All Workouts</button>
+                <button class="filter-tab" data-category="Strength">Strength</button>
+                <button class="filter-tab" data-category="Cardio">Cardio</button>
+                <button class="filter-tab" data-category="Flexibility">Flexibility</button>
+                <button class="filter-tab" data-category="Full Body">Full Body</button>
+            </div>
+
+            <!-- Workouts Cards Grid -->
+            <div id="workouts-container" class="workouts-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- 3. WORKOUT TIMER VIEW -->
+        <section id="workout-timer-view" class="view-section">
+            <div class="page-header" style="text-align: center;">
+                <h2 id="timer-workout-title">Active Workout</h2>
+                <p id="timer-workout-meta">Category • Duration • Difficulty</p>
+            </div>
+
+            <!-- Digital Timer Card -->
+            <div class="timer-card">
+                <div id="timer-exercise-name" class="timer-exercise-name">Exercise Name</div>
+                <div id="timer-exercise-step" class="timer-exercise-step">Exercise 1 of 4</div>
+                
+                <div id="timer-display" class="timer-display">00:00</div>
+
+                <div class="timer-controls">
+                    <button id="timer-start-btn" class="btn btn-success btn-inline" onclick="toggleTimer()">Start</button>
+                    <button class="btn btn-secondary btn-inline" onclick="resetTimer()">Reset</button>
+                    <button class="btn btn-primary btn-inline" onclick="nextExercise()">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise Checklist Breakdown -->
+            <div class="exercise-list">
+                <h4 style="margin-bottom: 12px; color: var(--text-primary);">Exercise Plan</h4>
+                <div id="exercise-checklist">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GOALS VIEW -->
+        <section id="goals-view" class="view-section">
+            <div class="page-header">
+                <h2>Fitness Goals</h2>
+                <p>Create and manage your custom fitness targets.</p>
+            </div>
+
+            <div class="goals-layout">
+                <!-- Add Goal Form -->
+                <div class="settings-card">
+                    <h3 style="margin-bottom: 16px;">Add New Goal</h3>
+                    <form id="add-goal-form">
+                        <div class="form-group">
+                            <label for="goal-title">Goal Name</label>
+                            <input type="text" id="goal-title" placeholder="e.g. Complete 20 Workouts" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target">Target Count / Total</label>
+                            <input type="number" id="goal-target" min="1" placeholder="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-current">Current Progress</label>
+                            <input type="number" id="goal-current" min="0" value="0" placeholder="0">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Goal</button>
+                    </form>
+                </div>
+
+                <!-- Goals List Container -->
+                <div>
+                    <h3 style="margin-bottom: 16px;">My Active Goals</h3>
+                    <div id="goals-list" class="goals-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HISTORY VIEW -->
+        <section id="history-view" class="view-section">
+            <div class="page-header">
+                <h2>Workout History</h2>
+                <p>Review your completed workouts log.</p>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Workout</th>
+                            <th>Duration</th>
+                            <th>Date Completed</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. SETTINGS VIEW -->
+        <section id="settings-view" class="view-section">
+            <div class="page-header">
+                <h2>Settings</h2>
+                <p>Manage application theme and user data.</p>
+            </div>
+
+            <!-- Appearance Theme Setting -->
+            <div class="settings-card">
+                <h3 style="margin-bottom: 16px;">Appearance</h3>
+                <div class="settings-group">
+                    <div class="settings-label">
+                        <h4>Theme Mode</h4>
+                        <p>Switch between light and dark interface colors</p>
+                    </div>
+                    <div>
+                        <select id="theme-select" style="padding: 6px 12px; border-radius: 6px;">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Profile Info -->
+            <div class="settings-card">
+                <h3 style="margin-bottom: 16px;">Account Details</h3>
+                <div class="settings-group">
+                    <div class="settings-label">
+                        <h4>Full Name</h4>
+                        <p id="settings-name">Name</p>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="settings-label">
+                        <h4>Email Address</h4>
+                        <p id="settings-email">email@example.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clear User Data -->
+            <div class="settings-card">
+                <h3 style="margin-bottom: 12px; color: var(--danger-color);">Data Management</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+                    Reset all your completed workout logs, statistics, and fitness goals.
+                </p>
+                <button id="clear-data-btn" class="btn btn-danger btn-inline">Clear My Data</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Confirmation Modal for Data Deletion -->
+    <div id="clear-data-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Clear All Fitness Data?</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                This will permanently remove your workout history, active goals, and streak statistics. Your account registration will remain intact.
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary btn-sm" onclick="closeClearDataModal()">Cancel</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmClearData()">Confirm Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Footer -->
+    <footer class="app-footer">
+        &copy; FitTrack — Simple Fitness Tracking Application
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
